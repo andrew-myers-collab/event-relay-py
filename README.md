@@ -1,5 +1,7 @@
 # event-relay-py
 
+[![ci](https://github.com/andrew-myers-collab/event-relay-py/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/event-relay-py/actions/workflows/ci.yml)
+
 A small integration relay in Python, standard library only. It is a port of `event-relay-go`. Systems that
 emit events (for example a warehouse system that posts "shipment created") often call downstream systems
 directly. When a downstream system is slow or down, events get lost or sent twice. This relay sits between
