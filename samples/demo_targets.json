@@ -1,0 +1,29 @@
+{
+  "targets": [
+    {
+      "name": "wms",
+      "url": "http://RECEIVER-A/wms",
+      "secret": "demo-secret-not-real",
+      "event_types": ["shipment.*"],
+      "max_concurrent": 2
+    },
+    {
+      "name": "billing",
+      "url": "http://RECEIVER-A/billing",
+      "event_types": ["shipment.shipped"]
+    },
+    {
+      "name": "audit",
+      "url": "http://RECEIVER-A/audit",
+      "rate_per_sec": 20,
+      "burst": 2
+    },
+    {
+      "name": "legacy",
+      "url": "http://RECEIVER-B/legacy",
+      "max_concurrent": 1,
+      "breaker_failures": 3,
+      "breaker_cooldown": "400ms"
+    }
+  ]
+}

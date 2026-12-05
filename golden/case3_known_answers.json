@@ -1,0 +1,109 @@
+{
+  "source": "Edge and known-answer values from the committed tests and README of event-relay-go (sign_test, limits_test, retryafter_test, orphan_test, README parts 7 and 9).",
+  "sign": {
+    "secret": "demo-secret-not-real",
+    "timestamp": 1700000000,
+    "body": "{\"event_id\":\"DEMO-1\"}",
+    "signature": "sha256=a88e42d15ceaf28e37cfdac9eb5df684e51d863f710e0a78ea8ab1c961395fc6"
+  },
+  "histogram": {
+    "observed_ms": [
+      3,
+      7,
+      300,
+      20000
+    ],
+    "cumulative": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4
+    ],
+    "sum_seconds": 20.31,
+    "lines": [
+      "relay_x_bucket{target=\"wms\",le=\"0.005\"} 1",
+      "relay_x_bucket{target=\"wms\",le=\"1\"} 3",
+      "relay_x_bucket{target=\"wms\",le=\"+Inf\"} 4",
+      "relay_x_sum{target=\"wms\"} 20.310000",
+      "relay_x_count{target=\"wms\"} 4"
+    ]
+  },
+  "backoff": {
+    "base_ms": 100,
+    "max_ms": 1000,
+    "cases": [
+      {
+        "attempt": 1,
+        "full_ms": 100
+      },
+      {
+        "attempt": 2,
+        "full_ms": 200
+      },
+      {
+        "attempt": 4,
+        "full_ms": 800
+      },
+      {
+        "attempt": 5,
+        "full_ms": 1000
+      },
+      {
+        "attempt": 200,
+        "full_ms": 1000
+      }
+    ]
+  },
+  "retry_after": {
+    "": 0,
+    "12": 12,
+    "  3 ": 3,
+    "-5": 0,
+    "+5": 0,
+    "1.5": 0,
+    "soon": 0,
+    "Wed, 21 Oct 2026 07:28:00 GMT": 0,
+    "99999999999999999999": 86400
+  },
+  "orphan_warning": {
+    "jobs": [
+      {
+        "key": "A",
+        "target": "old-wms"
+      },
+      {
+        "key": "B",
+        "target": "old-wms"
+      },
+      {
+        "key": "C",
+        "target": "erp-v1"
+      }
+    ],
+    "configured": [
+      "wms"
+    ],
+    "lines": [
+      "WARNING   2 pending job(s) for target \"old-wms\", which is not configured; they will go to the dead-letter store",
+      "WARNING   1 pending job(s) for target \"erp-v1\", which is not configured; they will go to the dead-letter store"
+    ],
+    "unknown_target_gauge": 3
+  },
+  "event_ids": {
+    "DEMO-SHP-1001": "3a76ce30c8ae6abc3a0c0c3cabc8a57e",
+    "DEMO-SHP-1002": "c3e79071034708c2362e455299ca9db7",
+    "DEMO-SHP-1003": "eb1cff3c1e5e362f5dd02aa47509ca2d",
+    "DEMO-SHP-1004": "386ae5497c193639e222b053bb4cdfe7",
+    "DEMO-SHP-1005": "b57c21f9260ebf4169996bfec4490a44",
+    "DEMO-SHP-1006": "93f1d78443a771b06589d9394721e73f",
+    "DEMO-INV-2001": "66aa669aa5c069abbca8f9720919632f"
+  }
+}

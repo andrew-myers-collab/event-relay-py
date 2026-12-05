@@ -1,0 +1,292 @@
+{
+  "source": "README of event-relay-go, sample output parts 6 to 12 (a GitHub Actions run). Only values that do not depend on timing are kept. The README shows 6 in every latency bucket because the Go receiver answers in under 5 ms; only the +Inf bucket and the count are timing independent. The breaker open count is 1 in the README; a slow run can open the breaker again while the receiver is still down, so the file keeps it as a minimum.",
+  "input": {
+    "config": {
+      "targets": [
+        {
+          "name": "wms",
+          "url": "http://RECEIVER-A/wms",
+          "secret": "demo-secret-not-real",
+          "event_types": [
+            "shipment.*"
+          ],
+          "max_concurrent": 2
+        },
+        {
+          "name": "billing",
+          "url": "http://RECEIVER-A/billing",
+          "event_types": [
+            "shipment.shipped"
+          ]
+        },
+        {
+          "name": "audit",
+          "url": "http://RECEIVER-A/audit",
+          "rate_per_sec": 20,
+          "burst": 2
+        },
+        {
+          "name": "legacy",
+          "url": "http://RECEIVER-B/legacy",
+          "max_concurrent": 1,
+          "breaker_failures": 3,
+          "breaker_cooldown": "400ms"
+        }
+      ]
+    },
+    "reject_sku": "DEMO-BAD-SKU",
+    "signed_path": "/wms",
+    "signature_secret": "demo-secret-not-real",
+    "events": [
+      {
+        "event_id": "DEMO-SHP-1001",
+        "event_type": "shipment.created",
+        "warehouse": "WH-DEMO-01",
+        "customer": "Acme Distribution",
+        "carrier": "DEMO-CARRIER-A",
+        "lines": [
+          {
+            "sku": "DEMO-1001",
+            "qty": 12
+          }
+        ]
+      },
+      {
+        "event_id": "DEMO-SHP-1002",
+        "event_type": "shipment.created",
+        "warehouse": "WH-DEMO-01",
+        "customer": "Example Clinic Supply",
+        "carrier": "DEMO-CARRIER-B",
+        "lines": [
+          {
+            "sku": "DEMO-1002",
+            "qty": 3
+          },
+          {
+            "sku": "DEMO-1003",
+            "qty": 40
+          }
+        ]
+      },
+      {
+        "event_id": "DEMO-SHP-1003",
+        "event_type": "shipment.packed",
+        "warehouse": "WH-DEMO-02",
+        "customer": "Sample Health Co",
+        "carrier": "DEMO-CARRIER-A",
+        "lines": [
+          {
+            "sku": "DEMO-1004",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "event_id": "DEMO-SHP-1004",
+        "event_type": "shipment.created",
+        "warehouse": "WH-DEMO-02",
+        "customer": "Acme Distribution",
+        "carrier": "DEMO-CARRIER-C",
+        "lines": [
+          {
+            "sku": "DEMO-BAD-SKU",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "event_id": "DEMO-SHP-1005",
+        "event_type": "shipment.shipped",
+        "warehouse": "WH-DEMO-01",
+        "customer": "Test Dental Group",
+        "carrier": "DEMO-CARRIER-B",
+        "lines": [
+          {
+            "sku": "DEMO-1001",
+            "qty": 6
+          }
+        ]
+      },
+      {
+        "event_id": "DEMO-SHP-1006",
+        "event_type": "shipment.shipped",
+        "warehouse": "WH-DEMO-03",
+        "customer": "Example Clinic Supply",
+        "carrier": "DEMO-CARRIER-A",
+        "lines": [
+          {
+            "sku": "DEMO-1005",
+            "qty": 24
+          }
+        ]
+      },
+      {
+        "event_id": "DEMO-INV-2001",
+        "event_type": "inventory.adjusted",
+        "sku": "DEMO-1001",
+        "qty": -2
+      }
+    ]
+  },
+  "expected": {
+    "config_lines": [
+      {
+        "name": "wms",
+        "types": [
+          "shipment.*"
+        ],
+        "signed": true,
+        "max_concurrent": 2,
+        "rate": 0,
+        "breaker_after": 0
+      },
+      {
+        "name": "billing",
+        "types": [
+          "shipment.shipped"
+        ],
+        "signed": false,
+        "max_concurrent": 0,
+        "rate": 0,
+        "breaker_after": 0
+      },
+      {
+        "name": "audit",
+        "types": [],
+        "signed": false,
+        "max_concurrent": 0,
+        "rate": 20,
+        "breaker_after": 0
+      },
+      {
+        "name": "legacy",
+        "types": [],
+        "signed": false,
+        "max_concurrent": 1,
+        "rate": 0,
+        "breaker_after": 3
+      }
+    ],
+    "routing": [
+      {
+        "key": "DEMO-SHP-1001",
+        "event_type": "shipment.created",
+        "status": 202,
+        "routed": 3
+      },
+      {
+        "key": "DEMO-SHP-1002",
+        "event_type": "shipment.created",
+        "status": 202,
+        "routed": 3
+      },
+      {
+        "key": "DEMO-SHP-1003",
+        "event_type": "shipment.packed",
+        "status": 202,
+        "routed": 3
+      },
+      {
+        "key": "DEMO-SHP-1004",
+        "event_type": "shipment.created",
+        "status": 202,
+        "routed": 3
+      },
+      {
+        "key": "DEMO-SHP-1005",
+        "event_type": "shipment.shipped",
+        "status": 202,
+        "routed": 4
+      },
+      {
+        "key": "DEMO-SHP-1006",
+        "event_type": "shipment.shipped",
+        "status": 202,
+        "routed": 4
+      },
+      {
+        "key": "DEMO-INV-2001",
+        "event_type": "inventory.adjusted",
+        "status": 202,
+        "routed": 2
+      }
+    ],
+    "breaker_open_calls_in_next_100ms": 0,
+    "pending_legacy_total": 7,
+    "pending_legacy_ids": [
+      "3a76ce30c8ae6abc3a0c0c3cabc8a57e__legacy",
+      "c3e79071034708c2362e455299ca9db7__legacy",
+      "eb1cff3c1e5e362f5dd02aa47509ca2d__legacy",
+      "386ae5497c193639e222b053bb4cdfe7__legacy",
+      "b57c21f9260ebf4169996bfec4490a44__legacy",
+      "93f1d78443a771b06589d9394721e73f__legacy",
+      "66aa669aa5c069abbca8f9720919632f__legacy"
+    ],
+    "inspect_first": {
+      "id": "3a76ce30c8ae6abc3a0c0c3cabc8a57e__legacy",
+      "state": "pending",
+      "payload": {
+        "carrier": "DEMO-CARRIER-A",
+        "customer": "Acme Distribution",
+        "event_id": "DEMO-SHP-1001",
+        "event_type": "shipment.created",
+        "lines": [
+          {
+            "qty": 12,
+            "sku": "DEMO-1001"
+          }
+        ],
+        "warehouse": "WH-DEMO-01"
+      }
+    },
+    "dead_total": 2,
+    "dead": [
+      {
+        "id": "386ae5497c193639e222b053bb4cdfe7__audit",
+        "last_error": "HTTP 422 (not retryable)"
+      },
+      {
+        "id": "386ae5497c193639e222b053bb4cdfe7__wms",
+        "last_error": "HTTP 422 (not retryable)"
+      }
+    ],
+    "targets": [
+      {
+        "name": "audit",
+        "breaker": "off",
+        "in_flight": 0,
+        "breaker_opens_min": 0
+      },
+      {
+        "name": "billing",
+        "breaker": "off",
+        "in_flight": 0,
+        "breaker_opens_min": 0
+      },
+      {
+        "name": "legacy",
+        "breaker": "closed",
+        "in_flight": 0,
+        "breaker_opens_min": 1
+      },
+      {
+        "name": "wms",
+        "breaker": "off",
+        "in_flight": 0,
+        "breaker_opens_min": 0
+      }
+    ],
+    "metrics_lines": [
+      "relay_breaker_state{target=\"legacy\"} 0",
+      "relay_delivery_latency_seconds_count{target=\"wms\"} 6"
+    ],
+    "receiver_a": {
+      "unique": 13,
+      "bad_signatures": 0
+    },
+    "receiver_b": {
+      "unique": 7
+    },
+    "wms_latency_inf_bucket": 6
+  }
+}

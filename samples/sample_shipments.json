@@ -1,0 +1,8 @@
+[
+  {"event_id": "DEMO-SHP-1001", "event_type": "shipment.created", "warehouse": "WH-DEMO-01", "customer": "Acme Distribution", "carrier": "DEMO-CARRIER-A", "lines": [{"sku": "DEMO-1001", "qty": 12}]},
+  {"event_id": "DEMO-SHP-1002", "event_type": "shipment.created", "warehouse": "WH-DEMO-01", "customer": "Example Clinic Supply", "carrier": "DEMO-CARRIER-B", "lines": [{"sku": "DEMO-1002", "qty": 3}, {"sku": "DEMO-1003", "qty": 40}]},
+  {"event_id": "DEMO-SHP-1003", "event_type": "shipment.packed", "warehouse": "WH-DEMO-02", "customer": "Sample Health Co", "carrier": "DEMO-CARRIER-A", "lines": [{"sku": "DEMO-1004", "qty": 1}]},
+  {"event_id": "DEMO-SHP-1004", "event_type": "shipment.created", "warehouse": "WH-DEMO-02", "customer": "Acme Distribution", "carrier": "DEMO-CARRIER-C", "lines": [{"sku": "DEMO-BAD-SKU", "qty": 5}]},
+  {"event_id": "DEMO-SHP-1005", "event_type": "shipment.shipped", "warehouse": "WH-DEMO-01", "customer": "Test Dental Group", "carrier": "DEMO-CARRIER-B", "lines": [{"sku": "DEMO-1001", "qty": 6}]},
+  {"event_id": "DEMO-SHP-1006", "event_type": "shipment.shipped", "warehouse": "WH-DEMO-03", "customer": "Example Clinic Supply", "carrier": "DEMO-CARRIER-A", "lines": [{"sku": "DEMO-1005", "qty": 24}]}
+]

@@ -1,0 +1,198 @@
+{
+  "source": "README of event-relay-go, sample output parts 1 to 5 (a GitHub Actions run). Only values that do not depend on retry timing are kept.",
+  "input": {
+    "targets": [
+      "wms",
+      "billing"
+    ],
+    "reject_sku": "DEMO-BAD-SKU",
+    "fail_rate": 0.4,
+    "seed": 7,
+    "events": [
+      {
+        "event_id": "DEMO-SHP-1001",
+        "event_type": "shipment.created",
+        "warehouse": "WH-DEMO-01",
+        "customer": "Acme Distribution",
+        "carrier": "DEMO-CARRIER-A",
+        "lines": [
+          {
+            "sku": "DEMO-1001",
+            "qty": 12
+          }
+        ]
+      },
+      {
+        "event_id": "DEMO-SHP-1002",
+        "event_type": "shipment.created",
+        "warehouse": "WH-DEMO-01",
+        "customer": "Example Clinic Supply",
+        "carrier": "DEMO-CARRIER-B",
+        "lines": [
+          {
+            "sku": "DEMO-1002",
+            "qty": 3
+          },
+          {
+            "sku": "DEMO-1003",
+            "qty": 40
+          }
+        ]
+      },
+      {
+        "event_id": "DEMO-SHP-1003",
+        "event_type": "shipment.packed",
+        "warehouse": "WH-DEMO-02",
+        "customer": "Sample Health Co",
+        "carrier": "DEMO-CARRIER-A",
+        "lines": [
+          {
+            "sku": "DEMO-1004",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "event_id": "DEMO-SHP-1004",
+        "event_type": "shipment.created",
+        "warehouse": "WH-DEMO-02",
+        "customer": "Acme Distribution",
+        "carrier": "DEMO-CARRIER-C",
+        "lines": [
+          {
+            "sku": "DEMO-BAD-SKU",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "event_id": "DEMO-SHP-1005",
+        "event_type": "shipment.shipped",
+        "warehouse": "WH-DEMO-01",
+        "customer": "Test Dental Group",
+        "carrier": "DEMO-CARRIER-B",
+        "lines": [
+          {
+            "sku": "DEMO-1001",
+            "qty": 6
+          }
+        ]
+      },
+      {
+        "event_id": "DEMO-SHP-1006",
+        "event_type": "shipment.shipped",
+        "warehouse": "WH-DEMO-03",
+        "customer": "Example Clinic Supply",
+        "carrier": "DEMO-CARRIER-A",
+        "lines": [
+          {
+            "sku": "DEMO-1005",
+            "qty": 24
+          }
+        ]
+      }
+    ],
+    "post_again": "DEMO-SHP-1001"
+  },
+  "expected": {
+    "posts": [
+      {
+        "key": "DEMO-SHP-1001",
+        "status": 202,
+        "body": {
+          "duplicate": false,
+          "event_id": "3a76ce30c8ae6abc3a0c0c3cabc8a57e",
+          "targets": 2
+        }
+      },
+      {
+        "key": "DEMO-SHP-1002",
+        "status": 202,
+        "body": {
+          "duplicate": false,
+          "event_id": "c3e79071034708c2362e455299ca9db7",
+          "targets": 2
+        }
+      },
+      {
+        "key": "DEMO-SHP-1003",
+        "status": 202,
+        "body": {
+          "duplicate": false,
+          "event_id": "eb1cff3c1e5e362f5dd02aa47509ca2d",
+          "targets": 2
+        }
+      },
+      {
+        "key": "DEMO-SHP-1004",
+        "status": 202,
+        "body": {
+          "duplicate": false,
+          "event_id": "386ae5497c193639e222b053bb4cdfe7",
+          "targets": 2
+        }
+      },
+      {
+        "key": "DEMO-SHP-1005",
+        "status": 202,
+        "body": {
+          "duplicate": false,
+          "event_id": "b57c21f9260ebf4169996bfec4490a44",
+          "targets": 2
+        }
+      },
+      {
+        "key": "DEMO-SHP-1006",
+        "status": 202,
+        "body": {
+          "duplicate": false,
+          "event_id": "93f1d78443a771b06589d9394721e73f",
+          "targets": 2
+        }
+      },
+      {
+        "key": "DEMO-SHP-1001",
+        "status": 200,
+        "body": {
+          "duplicate": true,
+          "event_id": "3a76ce30c8ae6abc3a0c0c3cabc8a57e",
+          "targets": 2
+        }
+      }
+    ],
+    "dead_after_first_drain": [
+      {
+        "id": "386ae5497c193639e222b053bb4cdfe7__billing",
+        "idempotency_key": "DEMO-SHP-1004",
+        "last_error": "HTTP 422 (not retryable)"
+      },
+      {
+        "id": "386ae5497c193639e222b053bb4cdfe7__wms",
+        "idempotency_key": "DEMO-SHP-1004",
+        "last_error": "HTTP 422 (not retryable)"
+      }
+    ],
+    "replay": {
+      "status": 200,
+      "body": {
+        "replayed": 2
+      }
+    },
+    "metrics": {
+      "relay_events_received_total": 6,
+      "relay_events_duplicate_total": 1,
+      "relay_deliveries_succeeded_total": 12,
+      "relay_dead_lettered_total": 2,
+      "relay_replayed_total": 2,
+      "relay_events_unrouted_total": 0,
+      "relay_recovered_on_start": 0,
+      "relay_queue_pending": 0,
+      "relay_queue_dead": 0
+    },
+    "receiver": {
+      "unique": 12,
+      "duplicates": 0,
+      "rejects": 2
+    }
+  }
+}
